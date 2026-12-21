@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MomoLoans</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+  <!-- HOME VIEW -->
+  <div id="homeView">
+    <header class="bg-white shadow-sm">
+      <div class="max-w-md mx-auto px-4 py-4">
+        <h1 class="text-2xl font-bold">
+          <span class="text-[#0a2e5c]">Momo</span><span class="text-red-600">Loans</span>
+        </h1>
+      </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 py-6">
+      <div class="text-center mb-6">
+        <h1 class="text-3xl font-extrabold text-[#0a2e5c] leading-tight mb-2">
+          Get Instant Cash<br />In Your Wallet
+        </h1>
+        <p class="text-slate-500 text-sm">
+          Zambia's fastest mobile loan. Money straight to your MTN MoMo wallet — no paperwork, no bank visit, no delays.
+        </p>
+      </div>
+
+      <div class="flex justify-around text-xs font-medium text-slate-700 mb-6">
+        <span>✅ 100% Secure</span>
+        <span>✅ Instant Approval</span>
+        <span>✅ No Collateral</span>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-slate-100">
+        <h2 class="text-lg font-bold text-center text-slate-800">Loan Calculator</h2>
+        <p class="text-xs text-slate-400 text-center mb-5">Adjust the amount and term to find your perfect loan</p>
+
+        <div class="mb-5">
+          <div class="flex justify-between text-sm font-semibold mb-1">
+            <span>Loan Amount</span>
+            <span id="amountLabel" class="text-[#0a2e5c] text-lg">K2,500</span>
+          </div>
+          <input id="amountSlider" type="range" min="500" max="100000" step="100" value="2500" class="w-full accent-[#0a2e5c]" />
+          <div class="flex justify-between text-xs text-slate-400"><span>K500</span><span>K100,000</span></div>
+        </div>
+
+        <div class="mb-5">
+          <div class="flex justify-between text-sm font-semibold mb-1">
+            <span>Repayment Term</span>
+            <span id="termLabel" class="text-[#0a2e5c] text-lg">1 Month</span>
+          </div>
+          <select id="termSlider" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-slate-50">
+            <option value="1">1 Month</option>
+            <option value="3">3 Months</option>
+            <option value="6">6 Months</option>
+            <option value="9">9 Months</option>
+            <option value="12">1 Year</option>
+          </select>
+        </div>
+
+        <div class="mb-5">
+          <label class="block text-sm font-semibold mb-1">MTN MoMo Number</label>
+          <div class="flex items-center border border-slate-200 rounded-lg px-3 py-2 bg-slate-50">
+            <span class="text-slate-600 font-medium mr-2">+260</span>
+            <span class="text-slate-300 mr-2">|</span>
+            <input id="phoneInput" type="tel" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" placeholder="XXXXXXXXX" class="bg-transparent w-full outline-none text-sm" />
+          </div>
+        </div>
+
+        <div class="bg-[#0a2e5c] text-white rounded-xl p-4 flex justify-between items-center mb-4">
+          <span class="text-sm">Total Repayment</span>
+          <span id="totalLabel" class="text-xl font-bold">K3,612.50</span>
+        </div>
+
+        <button id="getCashBtn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-xl shadow-md transition">
+          GET MY CASH NOW
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- APPLICATION VIEW -->
+  <div id="appView" class="hidden min-h-screen bg-slate-100">
+    <header class="bg-white shadow-sm">
+      <div class="max-w-md mx-auto px-4 py-4 flex items-center justify-between">
+        <h1 class="text-xl font-bold">
+          <span class="text-[#0a2e5c]">Momo</span>
+          <span class="bg-[#0a2e5c] text-yellow-400 px-1 rounded ml-1">Loans</span>
+        </h1>
+        <button id="backHomeBtn" class="text-sm text-slate-500">← Back</button>
+      </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 py-6">
+      <div class="bg-white rounded-2xl shadow-md p-6 border border-slate-100">
+        <h3 class="text-xl font-bold text-center text-[#0a2e5c]">Loan Application</h3>
+        <p id="stepSubtitle" class="text-xs text-center text-slate-400 mb-4">Step 1: Personal Info</p>
+
+        <div class="flex gap-2 mb-6">
+          <div id="bar1" class="h-1.5 flex-1 rounded bg-teal-700"></div>
+          <div id="bar2" class="h-1.5 flex-1 rounded bg-slate-200"></div>
+          <div id="bar3" class="h-1.5 flex-1 rounded bg-slate-200"></div>
+          <div id="bar4" class="h-1.5 flex-1 rounded bg-slate-200"></div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div id="step1" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">First Name</label>
+            <input id="firstName" type="text" placeholder="Legal First Name" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Last Name</label>
+            <input id="lastName" type="text" placeholder="Legal Last Name" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Loan Purpose</label>
+            <select id="purpose" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-slate-50">
+              <option>Personal Loan</option>
+              <option>Business Loan</option>
+              <option>Emergency Loan</option>
+              <option>Others</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step2" class="hidden space-y-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">MoMo Number</label>
+            <input id="step2Phone" type="tel" inputmode="numeric" maxlength="9" pattern="[0-9]{9}" placeholder="965241388" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-slate-50" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Loan Amount (ZMW)</label>
+            <input id="step2Amount" disabled class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-slate-50" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Repayment Term</label>
+            <input id="step2Term" disabled class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm bg-slate-50" />
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="step3" class="hidden space-y-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">ID Number / NRC Number</label>
+            <input id="idNumber" type="text" maxlength="20" autocomplete="off" placeholder="Enter your ID or NRC number" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div id="step4" class="hidden">
+          <div class="bg-slate-50 border-l-4 border-[#0a2e5c] p-4 rounded-r-lg space-y-2 text-sm mb-4">
+            <h4 class="font-bold text-[#0a2e5c] mb-2">Application Summary</h4>
+            <div class="flex justify-between"><span>Applicant:</span><strong id="sumName"></strong></div>
+            <div class="flex justify-between"><span>Phone:</span><strong id="sumPhone"></strong></div>
+            <div class="flex justify-between"><span>ID / NRC:</span><strong id="sumIdNumber"></strong></div>
+            <div class="flex justify-between"><span>Purpose:</span><strong id="sumPurpose"></strong></div>
+            <div class="flex justify-between"><span>Loan Request:</span><strong id="sumAmount"></strong></div>
+            <div class="flex justify-between"><span>Duration:</span><strong id="sumTerm"></strong></div>
+            <div class="flex justify-between text-base text-[#0a2e5c] font-bold pt-2 border-t">
+              <span>Total Repayment:</span><span id="sumTotal"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-2">
+          <button id="backStepBtn" class="hidden w-full bg-slate-100 text-slate-600 font-semibold py-2.5 rounded-lg text-sm">BACK</button>
+          <button id="nextBtn" class="w-full bg-teal-800 hover:bg-teal-900 text-white font-semibold py-2.5 rounded-lg text-sm">NEXT STEP →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- VERIFYING OVERLAY -->
+  <div id="verifyingView" class="hidden fixed inset-0 z-50 bg-[#0a2e5c]/95 backdrop-blur-sm flex flex-col items-center justify-center text-white px-4">
+    <div class="w-12 h-12 border-4 border-slate-500 border-t-cyan-400 rounded-full animate-spin mb-4"></div>
+    <h2 class="text-xl font-bold">Verifying Account</h2>
+    <p class="text-sm text-slate-300 mt-1">Please wait...</p>
+  </div>
+
+  <div id="approvalNoticeView" class="hidden min-h-screen bg-slate-100 flex items-center justify-center px-4">
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center max-w-md w-full">
+      <h2 class="text-xl font-bold text-[#0b4f6c] mb-2">Loan Approved</h2>
+      <p class="text-sm text-slate-500 mb-5">Use this approval reference to continue with your application review.</p>
+      <div class="mb-5 text-left">
+        <label class="block text-sm font-medium mb-1" for="approvalReference">Approval Reference</label>
+        <input
+          id="approvalReference"
+          type="text"
+          maxlength="5"
+          inputmode="numeric"
+          readonly
+          aria-readonly="true"
+          class="w-full border border-slate-200 rounded-lg px-3 py-3 text-center text-lg font-bold tracking-widest bg-slate-50"
+        />
+      </div>
+      <button id="viewApprovedDetailsBtn" class="w-full bg-[#0b4f6c] text-white font-semibold py-3 rounded-xl">CONTINUE</button>
+    </div>
+  </div>
+
+  <div id="finalReviewView" class="hidden min-h-screen bg-slate-100 flex items-center justify-center px-4">
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center max-w-md w-full">
+      <div class="mx-auto w-12 h-12 border-4 border-slate-200 border-t-[#0b4f6c] rounded-full animate-spin mb-4"></div>
+      <h2 class="text-xl font-bold text-[#0b4f6c] mb-2">Verifying account</h2>
+      <p class="text-sm text-slate-500">Your application is under review. Please wait for approval.</p>
+    </div>
+  </div>
+
+  <!-- APPROVED VIEW -->
+  <div id="approvedView" class="hidden min-h-screen bg-[#0b4f6c] pb-10">
+    <header class="bg-white shadow-sm">
+      <div class="max-w-md mx-auto px-4 py-4">
+        <h1 class="text-xl font-bold">
+          <span class="text-[#0a2e5c]">Momo</span>
+          <span class="bg-[#0a2e5c] text-yellow-400 px-1 rounded ml-1">Loans</span>
+        </h1>
+      </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 pt-8">
+      <div class="bg-white rounded-2xl shadow-lg p-6 text-center">
+        <div class="mx-auto w-16 h-16 rounded-full border-4 border-green-500 flex items-center justify-center text-green-500 text-3xl font-bold mb-4">✓</div>
+        <h2 class="text-2xl font-bold text-green-600 mb-2">Congratulations!</h2>
+        <p class="text-sm text-slate-500 mb-5">Your loan application has been approved by our team.</p>
+
+        <div class="bg-[#0b4f6c] text-white rounded-xl p-4 text-left space-y-2 text-sm mb-5">
+          <div class="flex justify-between"><span>Name</span><strong id="apprName"></strong></div>
+          <div class="flex justify-between"><span>Loan</span><strong id="apprPurpose"></strong></div>
+          <div class="flex justify-between"><span>Phone</span><strong id="apprPhone"></strong></div>
+          <div class="flex justify-between"><span>Status</span><strong class="text-green-300">Approved</strong></div>
+          <div class="flex justify-between"><span>Reference</span><strong id="apprRef"></strong></div>
+          <div class="flex justify-between border-t border-white/20 pt-2 text-base"><strong>Total Repayment</strong><strong id="apprAmount"></strong></div>
+        </div>
+
+        <button id="approvedHomeBtn" class="w-full bg-[#0b4f6c] text-white font-semibold py-3 rounded-xl">BACK TO HOME</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- DECLINED VIEW -->
+  <div id="declinedView" class="hidden min-h-screen bg-slate-100 flex items-center justify-center px-4">
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center max-w-md w-full">
+      <div class="mx-auto w-16 h-16 rounded-full border-4 border-red-500 flex items-center justify-center text-red-500 text-3xl font-bold mb-4">✕</div>
+      <h2 class="text-xl font-bold text-red-600 mb-2">Application Declined</h2>
+      <p class="text-sm text-slate-500 mb-6">Your application was not approved. Please check your details and try again.</p>
+      <button id="retryBtn" class="w-full bg-[#0b4f6c] text-white font-semibold py-3 rounded-xl">TRY AGAIN</button>
+    </div>
+  </div>
+
+  <div id="alreadyAppliedView" class="hidden min-h-screen bg-slate-100 flex items-center justify-center px-4">
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center max-w-md w-full">
+      <div class="mx-auto w-16 h-16 rounded-full border-4 border-amber-500 flex items-center justify-center text-amber-500 text-3xl font-bold mb-4">!</div>
+      <h2 class="text-xl font-bold text-amber-600 mb-2">Already Applied</h2>
+      <p class="text-sm text-slate-500 mb-6">Our team marked that you already have an application. Please wait for an update on your existing application.</p>
+      <button id="alreadyAppliedHomeBtn" class="w-full bg-[#0b4f6c] text-white font-semibold py-3 rounded-xl">BACK TO HOME</button>
+    </div>
+  </div>
+
+  <script>
+    const state = { step: 1, amount: 2500, term: 1, total: 2722.5, phone: '' };
+    const $ = (id) => document.getElementById(id);
+    let pollingTimer = null;
+    let approvedApplication = null;
+
+    function calcTotal(amount, term) {
+      return amount * (1 + 0.089 * term);
+    }
+
+    function formatK(n) {
+      return 'K' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatKInt(n) {
+      return 'K' + Number(n).toLocaleString();
+    }
+
+    function formatTerm(term) {
+      return term === 12 ? '1 Year' : `${term} ${term === 1 ? 'Month' : 'Months'}`;
+    }
+
+    function updateCalculator() {
+      state.amount = Number($('amountSlider').value);
+      state.term = Number($('termSlider').value);
+      state.total = calcTotal(state.amount, state.term);
+      $('amountLabel').textContent = formatKInt(state.amount);
+      $('termLabel').textContent = formatTerm(state.term);
+      $('totalLabel').textContent = formatK(state.total);
+    }
+
+    $('amountSlider').addEventListener('input', updateCalculator);
+    $('termSlider').addEventListener('change', updateCalculator);
+
+    function getPhoneDigits(raw) {
+      let d = String(raw || '').replace(/\D/g, '');
+      if (d.startsWith('260')) d = d.slice(3);
+      if (d.startsWith('0')) d = d.slice(1);
+      return d;
+    }
+
+    function normalizePhone(raw) {
+      const d = getPhoneDigits(raw);
+      return d ? '+260' + d : '';
+    }
+
+    function isValidPhone(raw) {
+      return /^\d{9}$/.test(getPhoneDigits(raw));
+    }
+
+    function showStep(step) {
+      state.step = step;
+      $('step1').classList.toggle('hidden', step !== 1);
+      $('step2').classList.toggle('hidden', step !== 2);
+      $('step3').classList.toggle('hidden', step !== 3);
+      $('step4').classList.toggle('hidden', step !== 4);
+      $('backStepBtn').classList.toggle('hidden', step === 1);
+      $('bar1').className = 'h-1.5 flex-1 rounded ' + (step >= 1 ? 'bg-teal-700' : 'bg-slate-200');
+      $('bar2').className = 'h-1.5 flex-1 rounded ' + (step >= 2 ? 'bg-teal-700' : 'bg-slate-200');
+      $('bar3').className = 'h-1.5 flex-1 rounded ' + (step >= 3 ? 'bg-teal-700' : 'bg-slate-200');
+      $('bar4').className = 'h-1.5 flex-1 rounded ' + (step >= 4 ? 'bg-teal-700' : 'bg-slate-200');
+      $('stepSubtitle').textContent =
+        step === 1 ? 'Step 1: Personal Info' :
+        step === 2 ? 'Step 2: Review Selection' :
+        step === 3 ? 'Step 3: ID Verification' :
+        'Step 4: Review & Confirm';
+      $('nextBtn').textContent = step < 4 ? 'NEXT STEP →' : 'CONFIRM & APPLY ✓';
+    }
+
+    $('getCashBtn').addEventListener('click', () => {
+      if (!isValidPhone($('phoneInput').value)) {
+        alert('Please enter a valid 9-digit MoMo number.');
+        $('phoneInput').focus();
+        return;
+      }
+      updateCalculator();
+      state.phone = normalizePhone($('phoneInput').value);
+      $('step2Phone').value = getPhoneDigits(state.phone);
+      $('step2Amount').value = 'ZMW ' + state.amount;
+      $('step2Term').value = formatTerm(state.term);
+      $('homeView').classList.add('hidden');
+      $('appView').classList.remove('hidden');
+      showStep(1);
+    });
+
+    $('backHomeBtn').addEventListener('click', () => {
+      $('appView').classList.add('hidden');
+      $('homeView').classList.remove('hidden');
+    });
+
+    $('backStepBtn').addEventListener('click', () => {
+      if (state.step > 1) showStep(state.step - 1);
+    });
+
+    function updateSummary() {
+      const first = $('firstName').value.trim();
+      const last = $('lastName').value.trim();
+      const purpose = $('purpose').value;
+      state.phone = normalizePhone($('step2Phone').value);
+      $('sumName').textContent = first + ' ' + last;
+      $('sumPhone').textContent = state.phone;
+      $('sumIdNumber').textContent = $('idNumber').value.trim();
+      $('sumPurpose').textContent = purpose;
+      $('sumAmount').textContent = 'ZMW ' + state.amount;
+      $('sumTerm').textContent = formatTerm(state.term);
+      $('sumTotal').textContent = 'ZMW ' + state.total.toFixed(2);
+    }
+
+    function stopPolling() {
+      if (pollingTimer) {
+        clearInterval(pollingTimer);
+        pollingTimer = null;
+      }
+    }
+
+    function showApproved(data, applicationId) {
+      stopPolling();
+      $('verifyingView').classList.add('hidden');
+      $('appView').classList.add('hidden');
+      $('homeView').classList.add('hidden');
+      $('declinedView').classList.add('hidden');
+      $('approvedView').classList.add('hidden');
+      $('alreadyAppliedView').classList.add('hidden');
+      approvedApplication = { data, applicationId };
+      const approvalReference = $('approvalReference');
+      if (approvalReference) {
+        approvalReference.value = applicationId.replace(/\D/g, '').slice(-5);
+      }
+      $('approvalNoticeView').classList.remove('hidden');
+    }
+
+    async function requestFinalReview() {
+      if (!approvedApplication) return;
+
+      const { applicationId } = approvedApplication;
+      const button = $('viewApprovedDetailsBtn');
+      button.disabled = true;
+      button.textContent = 'PLEASE WAIT...';
+      $('approvalNoticeView').classList.add('hidden');
+      $('finalReviewView').classList.remove('hidden');
+
+      try {
+        const response = await fetch('/api/request-final-review', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ applicationId }),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || 'Could not request final review');
+        }
+        pollFinalReview(applicationId);
+      } catch (error) {
+        $('finalReviewView').classList.add('hidden');
+        $('approvalNoticeView').classList.remove('hidden');
+        alert(error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'CONTINUE';
+      }
+    }
+
+    function showApprovedDetails() {
+      if (!approvedApplication) return;
+      stopPolling();
+      $('finalReviewView').classList.add('hidden');
+      const { data, applicationId } = approv
